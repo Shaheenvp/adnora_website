@@ -284,7 +284,7 @@ export function Workflow() {
   }, [mounted]);
 
   return (
-    <section ref={sectionRef} id="workflow" className="bg-secondary/30 py-20 md:py-28 overflow-hidden">
+    <section ref={sectionRef} id="workflow" className="bg-secondary/30 py-10 overflow-hidden">
       <div ref={containerRef} className="container mx-auto px-4 md:px-6 lg:px-8">
         <div ref={titleRef} className="flex flex-col items-center justify-center space-y-4 text-center mb-16 md:mb-20">
           <div className="space-y-3">

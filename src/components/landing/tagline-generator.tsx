@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -16,37 +17,31 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { handleGenerateTaglines } from '@/app/actions';
 import { GenerateTaglinesInput } from '@/ai/flows/generate-taglines';
-import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-import { Separator } from '../ui/separator';
 
 const formSchema = z.object({
-  companyName: z.string().min(2, {
-    message: 'Company name must be at least 2 characters.',
-  }),
-  companyDescription: z.string().min(10, {
-    message: 'Description must be at least 10 characters.',
-  }),
-  keywords: z.string().min(3, {
-    message: 'Please provide at least one keyword.',
-  }),
+  companyName: z.string().min(2, { message: 'Company name must be at least 2 characters.' }),
+  companyDescription: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
+  keywords: z.string().min(3, { message: 'Please provide at least one keyword.' }),
   numTaglines: z.coerce.number().min(1).max(5),
 });
 
+const inputClass =
+  'bg-transparent border-white/10 focus:border-primary/50 rounded-none h-10 text-sm text-foreground placeholder:text-foreground/30';
+
 export function TaglineGenerator() {
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading]   = useState(false);
   const [taglines, setTaglines] = useState<string[]>([]);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      companyName: 'Adnora Productions',
-      companyDescription: 'A full-service digital agency specializing in digital marketing, content creation, branding, and web/app development to drive growth.',
-      keywords: 'innovative, creative, results-driven, digital marketing, branding',
+      companyName: '',
+      companyDescription: '',
+      keywords: '',
       numTaglines: 3,
     },
   });
@@ -54,56 +49,63 @@ export function TaglineGenerator() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setLoading(true);
     setTaglines([]);
-    
     const result = await handleGenerateTaglines(values as GenerateTaglinesInput);
-
     if (result.error) {
-      toast({
-        variant: 'destructive',
-        title: 'Error Generating Taglines',
-        description: result.error,
-      });
+      toast({ variant: 'destructive', title: 'Error', description: result.error });
     } else if (result.data?.taglines) {
       setTaglines(result.data.taglines);
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'An error occurred.',
-        description: 'Received an unexpected response from the server.',
-      });
     }
     setLoading(false);
   }
 
   return (
-    <section id="tagline-generator" className="bg-card py-20 md:py-28">
+    <section id="tagline-generator" className="relative py-24 border-t border-white/[0.06]">
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-16 md:mb-20">
-          <div className="space-y-3">
-            <div className="inline-block rounded-lg bg-primary/10 px-4 py-2 text-sm font-medium text-primary flex items-center gap-2">
-              <Sparkles className="h-4 w-4" /> AI-Powered
-            </div>
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight" style={{ lineHeight: '1.2', paddingBottom: '0.5rem', overflow: 'visible' }}>Generate Your Next Big Idea</h2>
-            <p className="max-w-2xl text-foreground/70 md:text-lg lg:text-xl mx-auto">
-              Use our AI-powered tool to generate catchy taglines for your brand or project.
-            </p>
-          </div>
+
+        {/* Header — matches other sections */}
+        <div className="mb-16 max-w-2xl">
+          <span className="text-xs font-semibold tracking-[0.2em] text-primary uppercase mb-5 flex items-center gap-2">
+            <Sparkles className="h-3.5 w-3.5" /> AI-Powered
+          </span>
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05]">
+            Generate Your{' '}
+            <span
+              className="pb-2 inline-block"
+              style={{
+                background: 'linear-gradient(135deg, hsl(94,67%,55%) 0%, hsl(94,67%,38%) 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
+              Tagline
+            </span>
+          </h2>
+          <p className="mt-4 text-foreground/45 text-sm leading-relaxed max-w-sm">
+            Describe your brand and let our AI craft memorable taglines for you — instantly.
+          </p>
         </div>
-        <div className="mx-auto grid max-w-4xl items-start gap-8 md:gap-10 lg:grid-cols-2">
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold font-headline">Tell Us About Your Brand</h3>
+
+        {/* Two-column layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/5">
+
+          {/* Left — form */}
+          <div className="bg-background p-8 md:p-10">
+            <p className="text-[10px] font-semibold tracking-[0.2em] text-foreground/35 uppercase mb-8">
+              Tell Us About Your Brand
+            </p>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                 <FormField
                   control={form.control}
                   name="companyName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Company Name</FormLabel>
+                      <FormLabel className="text-xs text-foreground/50 tracking-wide">Company Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Adnora Productions" {...field} />
+                        <Input placeholder="e.g., Adnora Productions" className={inputClass} {...field} />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage className="text-xs" />
                     </FormItem>
                   )}
                 />
@@ -112,11 +114,16 @@ export function TaglineGenerator() {
                   name="companyDescription"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Company Description</FormLabel>
+                      <FormLabel className="text-xs text-foreground/50 tracking-wide">What does your company do?</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="Describe what your company does." {...field} />
+                        <Textarea
+                          placeholder="e.g., A digital agency that helps brands grow through creative strategy and performance marketing."
+                          rows={3}
+                          className="bg-transparent border-white/10 focus:border-primary/50 rounded-none text-sm resize-none text-foreground placeholder:text-foreground/30"
+                          {...field}
+                        />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage className="text-xs" />
                     </FormItem>
                   )}
                 />
@@ -125,14 +132,14 @@ export function TaglineGenerator() {
                   name="keywords"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Keywords</FormLabel>
+                      <FormLabel className="text-xs text-foreground/50 tracking-wide">Keywords</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., creative, modern, reliable" {...field} />
+                        <Input placeholder="e.g., creative, bold, results-driven" className={inputClass} {...field} />
                       </FormControl>
-                      <FormDescription>
-                        Comma-separated keywords that describe your brand's vibe.
+                      <FormDescription className="text-[11px] text-foreground/30">
+                        Comma-separated words that capture your brand's personality.
                       </FormDescription>
-                      <FormMessage />
+                      <FormMessage className="text-xs" />
                     </FormItem>
                   )}
                 />
@@ -141,53 +148,63 @@ export function TaglineGenerator() {
                   name="numTaglines"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Number of Taglines (1-5)</FormLabel>
+                      <FormLabel className="text-xs text-foreground/50 tracking-wide">How many taglines? (1–5)</FormLabel>
                       <FormControl>
-                        <Input type="number" min="1" max="5" {...field} />
+                        <Input type="number" min="1" max="5" className={inputClass} {...field} />
                       </FormControl>
-                      <FormMessage />
+                      <FormMessage className="text-xs" />
                     </FormItem>
                   )}
                 />
-                <Button type="submit" disabled={loading} className="w-full">
-                  {loading ? (
-                    <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <Sparkles className="mr-2 h-4 w-4" />
-                  )}
-                  Generate Taglines
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-none h-11 text-sm font-semibold tracking-wide shadow-lg shadow-primary/20 hover:shadow-primary/35 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  {loading
+                    ? <><LoaderCircle className="h-4 w-4 animate-spin" /> Generating…</>
+                    : <><Sparkles className="h-4 w-4" /> Generate Taglines</>
+                  }
                 </Button>
               </form>
             </Form>
           </div>
-          <div className="space-y-4">
-            <h3 className="text-2xl font-bold font-headline">Your Generated Taglines</h3>
-            <Card className="min-h-[400px]">
-              <CardContent className="p-6">
-                {loading && (
-                  <div className="flex flex-col items-center justify-center h-full text-center text-foreground/60">
-                    <LoaderCircle className="h-12 w-12 animate-spin text-primary mb-4" />
-                    <p>Generating creative ideas...</p>
-                  </div>
-                )}
-                {!loading && taglines.length === 0 && (
-                  <div className="flex flex-col items-center justify-center h-full text-center text-foreground/60">
-                     <Lightbulb className="h-12 w-12 text-primary mb-4" />
-                    <p>Your brilliant taglines will appear here.</p>
-                  </div>
-                )}
-                {taglines.length > 0 && (
-                  <ul className="space-y-4">
-                    {taglines.map((tagline, index) => (
-                      <li key={index} className="p-4 bg-background rounded-lg border flex items-start gap-4">
-                        <Sparkles className="h-5 w-5 text-primary flex-shrink-0 mt-1" />
-                        <span className="flex-grow">{tagline}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </CardContent>
-            </Card>
+
+          {/* Right — results */}
+          <div className="bg-background p-8 md:p-10 flex flex-col">
+            <p className="text-[10px] font-semibold tracking-[0.2em] text-foreground/35 uppercase mb-8">
+              Your Generated Taglines
+            </p>
+
+            {loading && (
+              <div className="flex flex-col items-center justify-center flex-1 gap-4 text-foreground/35">
+                <LoaderCircle className="h-10 w-10 animate-spin text-primary" />
+                <p className="text-sm tracking-wide">Generating creative ideas…</p>
+              </div>
+            )}
+
+            {!loading && taglines.length === 0 && (
+              <div className="flex flex-col items-center justify-center flex-1 gap-4 text-foreground/20">
+                <Lightbulb className="h-10 w-10 text-primary/40" />
+                <p className="text-sm tracking-wide text-center max-w-xs">
+                  Fill in the form and hit Generate — your taglines will appear here.
+                </p>
+              </div>
+            )}
+
+            {taglines.length > 0 && (
+              <ul className="space-y-3">
+                {taglines.map((tagline, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-4 border border-white/[0.08] p-5 hover:border-primary/30 hover:bg-primary/[0.03] transition-colors duration-300"
+                  >
+                    <Sparkles className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                    <span className="text-sm text-foreground/80 leading-relaxed">{tagline}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </div>

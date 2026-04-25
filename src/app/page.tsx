@@ -1,5 +1,6 @@
 import { Header } from '@/components/landing/header';
 import { Hero } from '@/components/landing/hero';
+import { ClientLogos } from '@/components/landing/client-logos';
 import { About } from '@/components/landing/about';
 import { Services } from '@/components/landing/services';
 import { Workflow } from '@/components/landing/workflow';
@@ -9,6 +10,7 @@ import { Contact } from '@/components/landing/contact';
 import { Footer } from '@/components/landing/footer';
 import { Testimonials } from '@/components/landing/testimonials';
 import { Blog } from '@/components/landing/blog';
+import { TaglineGenerator } from '@/components/landing/tagline-generator';
 import { SmoothScrollProvider } from '@/components/smooth-scroll-provider';
 
 export default function Home() {
@@ -24,7 +26,9 @@ export default function Home() {
           <Portfolio />
           <WhyUs />
           <Testimonials />
+          <ClientLogos />
           <Blog />
+          {/* <TaglineGenerator /> */}
           <Contact />
         </main>
         <Footer />

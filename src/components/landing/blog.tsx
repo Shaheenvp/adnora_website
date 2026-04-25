@@ -10,20 +10,20 @@ const blogPosts = [
     image: 'https://images.unsplash.com/photo-1594009754086-92bf4d86f059?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8ZnV0dXJlJTIwZGlnaXRhbCUyMHdvcmxkfGVufDB8fHx8MTc1MzYxMTIyMHww&ixlib=rb-4.1.0&q=80&w=1080',
     dataAiHint: 'search engine results',
     excerpt: 'As privacy regulations tighten, the digital marketing landscape is shifting. Here’s how to prepare your SEO strategy...',
-    author: 'Jane Doe',
+    author: 'Sonam K',
     authorAvatar: 'https://placehold.co/40x40',
-    date: 'April 15, 2024',
-    link: '#',
+    date: 'April 19, 2024',
+    link: 'https://www.linkedin.com/pulse/future-seo-cookieless-world-embracing-digital-marketing-sonam-k--5hxtc',
   },
   {
     title: '5 Branding Mistakes That Are Costing You Customers',
     image: 'https://images.unsplash.com/photo-1613909207039-6b173b755cc1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxicmFuZGluZ3xlbnwwfHx8fDE3NTM2MTEzMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080',
     dataAiHint: 'broken logo concept',
     excerpt: 'Your brand is more than just a logo. Avoid these common pitfalls to build a brand that resonates and retains...',
-    author: 'John Smith',
+    author: 'Binocoders',
     authorAvatar: 'https://placehold.co/40x40',
-    date: 'April 10, 2024',
-    link: '#',
+    date: 'July 11, 2024',
+    link: 'https://www.linkedin.com/pulse/5-branding-mistakes-costing-you-customers-binocoders-it-services-g04nc',
   },
   {
     title: 'How to Master Content Marketing in 2024',
@@ -39,7 +39,7 @@ const blogPosts = [
 
 export function Blog() {
   return (
-    <section id="blog" className="bg-background py-20 md:py-28">
+    <section id="blog" className="bg-background py-6 md:py-10">
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-center space-y-4 text-center mb-16 md:mb-20">
           <div className="space-y-3">
